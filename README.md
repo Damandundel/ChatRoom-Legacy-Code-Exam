@@ -1,7 +1,7 @@
 # ChatRoom Legacy Code Exam
 
 **Student:** Damandundel
-**Class:** _(fill in your class)_
+**Class:** 12B
 
 Solution to the Software Engineering exam on maintaining legacy code. The
 starting point was the supplied SoftUni ChatRoom skeleton
@@ -140,6 +140,13 @@ The original `MessagesController` let any logged-in user post into any room,
 including rooms they were not a member of, and crashed with a database error
 for a room that did not exist. Posting now returns 404 for a missing room and
 401 for a non-member, matching the existing check on the Details page.
+
+### Security: anti-forgery validation
+
+The starter's MVC POST actions never validated the anti-forgery token that its
+forms already send, so they were open to cross-site request forgery. A global
+`AutoValidateAntiforgeryTokenAttribute` filter in `Program.cs` now rejects any
+POST without a valid token (400). Normal use of the forms is unchanged.
 
 ### Tests
 
