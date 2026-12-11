@@ -1,6 +1,6 @@
 # ChatRoom Legacy Code Exam
 
-**Student:** Damandundel
+**Student:** Damian Georgiev
 **Class:** 12B
 
 Solution to the Software Engineering exam on maintaining legacy code. The
